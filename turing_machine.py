@@ -12,7 +12,7 @@ class TuringMachine:
         return self.tape[self.head]
 
     def next_step(self):
-        action, next_state = self.instructions.get(self.state, read_value)
+        action, next_state = self.instructions.get(self.state, self.read_head())
 
         try:
             action = MovementEnum(action)
@@ -23,10 +23,11 @@ class TuringMachine:
         self.state = next_state
 
     def now(self):
-        action, next_state = self.instructions.get(self.state, read_value())
+        head_value = self.read_head()
+        action, next_state = self.instructions.get(self.state, head_value)
 
         return {
             self.tape,
             self.head,
-            Instruction(self.state, self.read_value(), action, next_state)
+            Instruction(self.state, head_value, action, next_state)
         }
