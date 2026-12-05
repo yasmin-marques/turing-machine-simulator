@@ -18,6 +18,10 @@ def read_instructions(file_path):
 
     return instructions
 
+def read_tape(file_path):
+    with open(file_path, "r", encoding="utf-8") as file:
+        return list(file.read().strip())
+
 def read_initial_state(file_path):
     with open(file_path, "r", encoding="utf-8") as file:
         line = file.readline().strip().split()[0]
