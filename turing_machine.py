@@ -1,5 +1,5 @@
 from movement import MovementEnum
-from instruction import Instruction
+from instructions import Instruction
 
 class TuringMachine:
     def __init__(self, instructions, tape, initial_state):
