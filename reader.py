@@ -1,4 +1,5 @@
 from instructions import Instruction
+import sys
 
 def read_instructions(file_path):
     instructions = []
@@ -27,3 +28,14 @@ def read_instructions(file_path):
             instructions.append(instruction)
 
     return instructions
+
+
+if __name__ == "__main__":
+    file_path = sys.argv[1] if len(sys.argv) > 1 else "instructions.txt"
+
+    instructions = read_instructions(file_path)
+
+    for instruction in instructions:
+        print(instruction)
+        print(instruction.get_type())
+        print()
