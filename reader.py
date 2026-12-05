@@ -17,9 +17,10 @@ def read_instructions(file_path):
 
     return instructions
 
-if __name__ == "__main__":
-    file_path = sys.argv[1]
-    instructions = read_instructions(file_path)
+def read_initial_state(file_path):
+    with open(file_path, "r", encoding="utf-8") as file:
+        current_pos =  file.tell()
+        line = file.readline().strip().split()[0]
+        file.seek(current_pos)
 
-    for key, value in instructions.items():
-        print(f"{key} -> {value}")
+        return line

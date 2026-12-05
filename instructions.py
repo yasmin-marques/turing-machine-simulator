@@ -12,5 +12,8 @@ class Instruction:
             return "move_left"
         return "write"
 
+    def get_values(self):
+        return self.state, self.symbol, self.action, self.next_state
+
     def __str__(self):
         return f"{self.state} {self.symbol} {self.action} {self.next_state}"

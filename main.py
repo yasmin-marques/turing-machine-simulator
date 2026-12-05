@@ -1,8 +1,10 @@
-from reader import read_instructions
+from viewer import Viewer
+from turing_machine import TuringMachine
+from reader import read_instructions, read_initial_state
+from tape import InfinityTape
 
-instructions = read_instructions("instructions.txt")
-
-for instruction in instructions:
-    print(instruction)
-    print(instruction.get_type())
-    print()
+if __name__ == "__main__":
+    instructions = read_instructions("instructions.txt")
+    turing_machine = TuringMachine(instructions, InfinityTape(), read_initial_state("instructions.txt"))
+    viewer = Viewer(turing_machine)
+    viewer.run()
