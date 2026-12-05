@@ -18,11 +18,9 @@ class Viewer:
             self.turing_machine.next_step()
 
             tape, head, instruction = self.turing_machine.now()
-            state, head_value, action, next_state = instruction.get_values()
-
-            print(tape)
 
             for i in range(tape.length):
                 print(render_symbol(tape.get(i), head, i), end=" ")
+            print("")
 
             time.sleep(self.speed/1000)

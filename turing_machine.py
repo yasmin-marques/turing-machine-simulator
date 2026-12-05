@@ -16,26 +16,32 @@ class TuringMachine:
         return self.is_running
 
     def next_step(self):
-        print(self.instructions.get((self.state, self.read_head())))
-        action, next_state = self.instructions.get((self.state, self.read_head()))
+        if not self.is_running:
+            return
 
-        if action is None:
+        instruction = self.instructions.get((self.state, self.read_head()))
+
+        if instruction is None:
             self.is_running = False
             return
+
+        action, next_state = instruction
 
         if action in MovementEnum:
             action = MovementEnum(action)
             self.head += 1 if action == MovementEnum.RIGHT else -1
         else:
-            print(self.tape.length)
-            print(action)
-            print(self.head)
             self.tape.write(action, self.head)
 
         self.state = next_state
 
     def now(self):
         head_value = self.read_head()
-        action, next_state = self.instructions.get((self.state, head_value))
+        instruction = self.instructions.get((self.state, head_value))
+
+        if instruction is None:
+            return self.tape, self.head, None
+
+        action, next_state = instruction
 
         return self.tape, self.head, Instruction(self.state, head_value, action, next_state)
