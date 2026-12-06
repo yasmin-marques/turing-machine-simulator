@@ -1,5 +1,5 @@
 import time
-from colors import Colors
+from .colors import Colors
 
 
 def render_symbol(symbol, head, position=0):

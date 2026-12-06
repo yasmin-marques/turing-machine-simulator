@@ -1,5 +1,3 @@
-import sys 
-
 def read_instructions(file_path):
     instructions = {}
 
